@@ -45,6 +45,7 @@
             rust-analyzer
             cargo-watch
             nodejs_20
+            gh
           ];
           
           shellHook = ''
