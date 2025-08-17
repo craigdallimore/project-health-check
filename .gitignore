@@ -1,6 +1,5 @@
 /target
 /result
 /result-*
-Cargo.lock
 .direnv/
 .envrc
