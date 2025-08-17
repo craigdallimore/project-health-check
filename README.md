@@ -8,7 +8,7 @@ A CLI tool to verify the health of Node.js projects by running standard npm scri
 - Runs `npm run typecheck` and reports success/failure  
 - Runs `npm run test` if available
 - Checks for presence of `AGENTS.md` file
-- Lists Claude agent files in `~/.claude/agents/*.md`
+- Lists Claude agent files in `.claude/agents/*.md`
 
 ## Installation
 

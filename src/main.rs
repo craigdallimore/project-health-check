@@ -61,16 +61,14 @@ fn run_health_check(path: &Path) -> HealthCheckResult {
     // Check for AGENTS.md
     result.agents_md = path.join("AGENTS.md").exists();
 
-    // Check for ~/.claude/agents/*.md
-    if let Some(home_dir) = home::home_dir() {
-        let claude_agents_dir = home_dir.join(".claude").join("agents");
-        if claude_agents_dir.exists() {
-            if let Ok(entries) = fs::read_dir(&claude_agents_dir) {
-                for entry in entries.flatten() {
-                    if let Some(name) = entry.file_name().to_str() {
-                        if name.ends_with(".md") {
-                            result.claude_agents.push(name.to_string());
-                        }
+    // Check for <project>/.claude/agents/*.md
+    let claude_agents_dir = path.join(".claude").join("agents");
+    if claude_agents_dir.exists() {
+        if let Ok(entries) = fs::read_dir(&claude_agents_dir) {
+            for entry in entries.flatten() {
+                if let Some(name) = entry.file_name().to_str() {
+                    if name.ends_with(".md") {
+                        result.claude_agents.push(name.to_string());
                     }
                 }
             }
@@ -142,7 +140,7 @@ fn display_results(result: &HealthCheckResult) {
     // Claude agents
     println!();
     if result.claude_agents.is_empty() {
-        println!("{} ~/.claude/agents/ is empty or doesn't exist", "ℹ".yellow());
+        println!("{} .claude/agents/ is empty or doesn't exist", "ℹ".yellow());
     } else {
         println!("{} Claude agents found:", "✓".green());
         for agent in &result.claude_agents {
