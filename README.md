@@ -12,16 +12,30 @@ A CLI tool to verify the health of Node.js projects by running standard npm scri
 
 ## Installation
 
-### Using Nix
+### Install Globally (Recommended)
 
 ```bash
-nix build
-nix run
+nix profile install github:craigdallimore/project-health-check
 ```
 
-### Using Cargo
+After installation, you can run `phc` from anywhere.
+
+### Development/Local Build
+
+#### Using Nix
 
 ```bash
+git clone https://github.com/craigdallimore/project-health-check.git
+cd project-health-check
+nix build
+./result/bin/phc
+```
+
+#### Using Cargo
+
+```bash
+git clone https://github.com/craigdallimore/project-health-check.git
+cd project-health-check
 cargo build --release
 cargo install --path .
 ```
