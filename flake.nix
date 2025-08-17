@@ -23,9 +23,7 @@
           
           src = ./.;
           
-          cargoLock = {
-            lockFile = ./Cargo.lock;
-          };
+          cargoHash = "sha256-FDT2VFqOOplULbTx9z33d/Xskq8wtEFvOf1+ssu/n3Y=";
           
           nativeBuildInputs = with pkgs; [ pkg-config ];
           buildInputs = with pkgs; [ ];

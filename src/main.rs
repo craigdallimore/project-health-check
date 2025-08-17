@@ -123,7 +123,7 @@ fn run_npm_script(path: &Path, script: &str) -> Option<bool> {
 fn display_results(result: &HealthCheckResult) {
     println!();
     println!("{}", "Check Results:".bold());
-    println!("{}", "--------------".dim());
+    println!("{}", "--------------".dimmed());
 
     // NPM scripts
     display_check("npm run lint", result.lint);
@@ -155,6 +155,6 @@ fn display_check(name: &str, result: Option<bool>) {
     match result {
         Some(true) => println!("{} {} passed", "✓".green(), name),
         Some(false) => println!("{} {} failed", "✗".red(), name),
-        None => println!("{} {} not configured", "⚬".dim(), name),
+        None => println!("{} {} not configured", "⚬".dimmed(), name),
     }
 }
